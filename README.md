@@ -64,7 +64,7 @@ The app does not update itself. Download the newer `.deb` from Releases and inst
 - Sender pictures, with no setting to turn them off: for company senders, the domain is sent to twenty-icons.com (and favicon0.com if it has no icon there); for webmail addresses such as gmail.com, an MD5 hash of the address is sent to Gravatar. Opening a sender's contact panel sends the hash for any address. An MD5 hash of an email address can be matched back to the address by someone who guesses it.
 - Remote images in emails are blocked by default. They load when you allow them.
 - Chat services you add load their own websites.
-- The DoneWease account server, if you use an account: sign-in, licence activation, the vault and task sync (end-to-end encrypted) and open tracking (adds an invisible image to mail you send; off unless you turn it on).
+- The DoneWease account server, only once you sign in (without an account the app does not contact it): sign-in, licence activation, the vault and task sync (end-to-end encrypted) and open tracking (adds an invisible image to mail you send; off unless you turn it on).
 - AI, only if you set it up: text is sent to the provider you choose (Claude, OpenAI, Gemini, GitHub Copilot, or your own server). Hiding personal information is on by default; it replaces values such as phone numbers, addresses, card numbers and known names, and can miss things. AI apps you connect can read your mail, contacts, tasks and notes.
 - Downloads you start, such as the built-in local AI model (from Hugging Face).
 
