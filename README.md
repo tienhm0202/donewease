@@ -1,6 +1,6 @@
 # DoneWease
 
-Email, calendar, tasks and notes in one window. A desktop app for Linux.
+Email, calendar, tasks and notes in one window. A desktop app for Linux, Windows and macOS.
 
 This repository holds only this README, the licence, the notices and the releases. The source code is not here.
 
@@ -21,16 +21,48 @@ Pro features need a Pro licence: unlimited mail accounts and chat services, all 
 
 ## Supported systems
 
-Linux on 64-bit Intel/AMD (amd64), installed from a `.deb`. This build needs Ubuntu 24.04 or newer, or another distribution with glibc 2.39 and WebKitGTK 4.1.
+| System | File | Needs |
+|---|---|---|
+| Linux | `DoneWease_<version>_amd64.deb` | 64-bit Intel/AMD, Ubuntu 22.04 or newer, or another distribution with glibc 2.34 or newer and WebKitGTK 4.1 |
+| Windows (new) | `DoneWease_<version>_x64-setup.exe` | Windows 10 or 11, 64-bit Intel/AMD |
+| macOS (new) | `DoneWease_<version>_universal.dmg` | macOS 14 or newer, Apple silicon or Intel |
+
+**The Windows and macOS versions are new and have not been tested on real computers yet**, only started once on a build server. Expect problems, most likely in the Chats module, and please [report them](https://github.com/tienhm0202/donewease/issues). Opening the matching email from a notification works only on Linux for now.
 
 ## Install
 
-1. Download the `.deb` from [Releases](https://github.com/tienhm0202/donewease/releases/latest).
-2. In the folder you downloaded it to, run:
+Download the file for your system from [Releases](https://github.com/tienhm0202/donewease/releases/latest). `SHA256SUMS` on the same page lists the checksum of every file.
+
+### Linux
+
+In the folder you downloaded it to, run:
 
 ```bash
 sudo apt install ./DoneWease_<version>_amd64.deb
 ```
+
+### Windows
+
+The installer is not signed, so Windows does not know it and warns:
+
+1. Open `DoneWease_<version>_x64-setup.exe`. Your browser may first ask whether to keep the file.
+2. Windows shows "Windows protected your PC". Click **More info**, then **Run anyway**.
+3. Follow the installer. It installs for your user only and does not ask for an administrator. If your computer has no WebView2 runtime (Windows 11 has it), the installer downloads it from Microsoft.
+
+This happens again for every new version. If Smart App Control is on (some Windows 11 computers), it blocks the app and offers no way past it; a company computer may block it too. We do not recommend turning protection off for this app.
+
+### macOS
+
+The app is not notarized by Apple, so macOS blocks the first open:
+
+1. Open the `.dmg` and drag DoneWease to **Applications**. Eject the disk image.
+2. Open DoneWease from Applications. macOS says it could not verify the app. Click **Done**, not *Move to Trash*.
+3. Open **System Settings → Privacy & Security**, scroll down to *Security* and click **Open Anyway** next to DoneWease. The button is there for about an hour after step 2.
+4. Confirm, and enter your Mac password.
+
+After that it opens normally. Repeat this after each update. After an update macOS may also ask whether DoneWease may use its own key in your keychain: choose **Always Allow**, or your saved sign-ins cannot be read.
+
+Only do this for a file you downloaded from this repository.
 
 ### Connecting Gmail
 
@@ -52,11 +84,11 @@ Add an IMAP account with your address and password or app password.
 
 ## Update
 
-The app does not update itself. Download the newer `.deb` from Releases and install it with the same command. Your data stays in place.
+The app does not update itself. Quit it first (tray or menu bar icon → Quit), then download the newer file from Releases and install it the same way. Your data stays in place.
 
 ## Your data
 
-**Stored on your computer**: mail, tasks, notes, contacts and settings, in local databases under `~/.config/com.donebox.app`. Saved passwords, sign-in tokens and API keys are encrypted; the rest of the database is not. The app keeps local backup copies of your database.
+**Stored on your computer**: mail, tasks, notes, contacts and settings, in local databases under `~/.config/com.donebox.app` (Linux), `%APPDATA%\com.donebox.app` (Windows) or `~/Library/Application Support/com.donebox.app` (macOS). Saved passwords, sign-in tokens and API keys are encrypted; the rest of the database is not. The app keeps local backup copies of your database.
 
 **Goes online**:
 
@@ -76,4 +108,4 @@ Open an issue in [GitHub Issues](https://github.com/tienhm0202/donewease/issues)
 
 DoneWease began as a fork of [Velo](https://github.com/avihaymenahem/velo), Copyright 2025 Velo Mail. DoneWease is developed independently and is not affiliated with or endorsed by the Velo project. Velo is a trademark of its owners.
 
-Licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE). The package installs these two files and the licences of the third-party software it contains in `/usr/share/doc/done-wease/`.
+Licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE). The package installs these two files and the licences of the third-party software it contains in `/usr/share/doc/done-wease/` (Linux), next to the program (Windows) or in `DoneWease.app/Contents/Resources` (macOS).
