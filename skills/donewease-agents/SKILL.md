@@ -5,6 +5,8 @@ description: Make or change an agent for the DoneWease desktop app - a small pac
 
 # DoneWease agents
 
+**Read this page whole, not a summary.** It has exact commands and settings that a summary loses. If your fetch tool shortened it, get the text itself: `curl -fsSL https://raw.githubusercontent.com/tienhm0202/donewease/main/skills/donewease-agents/SKILL.md`
+
 An agent does one kind of job for the user on their computer. It prepares the result; the user checks it and sends it. You write the agent, DoneWease checks it, and the user reviews and saves it. You never save or run it yourself. Talk to the user in their language.
 
 ## 1. Get the format

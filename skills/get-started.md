@@ -9,6 +9,8 @@ url: https://raw.githubusercontent.com/tienhm0202/donewease/main/skills/get-star
 
 # Set up DoneWease for your AI
 
+**Read this page whole, not a summary.** It has exact commands and settings that a summary loses. If your fetch tool shortened it, get the text itself: `curl -fsSL https://raw.githubusercontent.com/tienhm0202/donewease/main/skills/get-started.md`
+
 DoneWease is a desktop app for email, calendar, tasks and notes. Connected to it, you can read what the user has there, prepare emails and tasks, and write agents that do a kind of job for them. The user sends, approves and saves everything themselves.
 
 ## How to run
