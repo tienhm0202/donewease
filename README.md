@@ -2,7 +2,7 @@
 
 Email, calendar, tasks and notes in one window. A desktop app for Linux, Windows and macOS.
 
-This repository holds only this README, the licence, the notices and the releases. The source code is not here.
+This repository holds the releases, this README, the licence, the notices and the skills for AI apps. The source code is not here.
 
 ## Main features
 
@@ -81,6 +81,24 @@ This release has no built-in Microsoft sign-in either. You need your own app reg
 ### Other accounts
 
 Add an IMAP account with your address and password or app password.
+
+## Use it with your AI
+
+Claude, Codex, Cursor and other AI apps can work with DoneWease (Pro): read what needs you, prepare emails and tasks. You send and approve everything yourself. Paste this into your AI app:
+
+```text
+Set up DoneWease for me. Fetch https://raw.githubusercontent.com/tienhm0202/donewease/main/skills/get-started.md and follow it.
+```
+
+Versions after 0.9.7 have a **Copy setup prompt** button in Settings → AI → AI apps. That prompt also holds your access token, so the app can connect itself: do not share it.
+
+To install only the [skills](skills):
+
+```bash
+npx skills add tienhm0202/donewease --global
+```
+
+The `donewease-agents` skill needs a version after 0.9.7.
 
 ## Update
 
